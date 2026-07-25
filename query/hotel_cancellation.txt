@@ -1,0 +1,98 @@
+1. View all data
+SELECT * FROM hotel_cancellation;
+
+2. Total bookings
+SELECT COUNT(*) AS Total_Bookings
+FROM hotel_cancellation;
+
+3. Total cancelled bookings
+SELECT COUNT(*) AS Cancelled_Bookings
+FROM hotel_cancellation
+WHERE is_canceled = 1;
+
+4. Bookings by country
+SELECT country, COUNT(*) AS Total
+FROM hotel_cancellation
+GROUP BY country
+ORDER BY Total DESC;
+
+5. Guest type count
+SELECT guest_type, COUNT(*) AS Total
+FROM hotel_cancellation
+GROUP BY guest_type;
+
+6. Adults, children and babies
+SELECT SUM(adults) AS Total_Adults,
+       SUM(children) AS Total_Children,
+       SUM(babies) AS Total_Babies
+FROM hotel_cancellation;
+
+7. Cancellation percentage
+SELECT
+ROUND((SUM(is_canceled) * 100.0) / COUNT(*), 2) AS Cancellation_Rate
+FROM hotel_cancellation;
+
+8. Top 10 countries
+SELECT country, COUNT(*) AS Total
+FROM hotel_cancellation
+GROUP BY country
+ORDER BY Total DESC
+LIMIT 10;
+
+9. Average adults, children and babies
+SELECT
+AVG(adults) AS Avg_Adults,
+AVG(children) AS Avg_Children,
+AVG(babies) AS Avg_Babies
+FROM hotel_cancellation;
+
+10. Monthly bookings
+SELECT arrival_date_month, COUNT(*) AS Total
+FROM hotel_cancellation
+GROUP BY arrival_date_month
+ORDER BY Total DESC;
+
+11. Rooms requested most
+SELECT reserved_room_type, COUNT(*) AS Total
+FROM hotel_cancellation
+GROUP BY reserved_room_type
+ORDER BY Total DESC;
+
+12. DISTINCT
+SELECT DISTINCT country
+FROM hotel_cancellation;
+
+13. Subquery
+SELECT *
+FROM hotel_cancellation
+WHERE adults > (
+    SELECT AVG(adults)
+    FROM hotel_cancellation
+);
+
+14. ROW_NUMBER()
+SELECT
+hotel,
+country,
+ROW_NUMBER() OVER (ORDER BY arrival_date_year DESC) AS Row_Num
+FROM hotel_cancellation;
+
+15. RANK()
+SELECT
+hotel,
+country,
+arrival_date_year,
+RANK() OVER (ORDER BY arrival_date_year DESC) AS Rank_No
+FROM hotel_cancellation;
+
+16. CTE (WITH)
+WITH Country_Count AS (
+    SELECT country, COUNT(*) AS Total_Bookings
+    FROM hotel_cancellation
+    GROUP BY country
+)
+SELECT *
+FROM Country_Count
+WHERE Total_Bookings > 100;
+
+
